@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --m: #641E2E;
+    --g: #D9BE8C;
+    --gd: #8c6d35;
+    --i: #FDF6EE;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+}
+
+body {
+    font-family: Lato, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 22px);
+    width: 100%;
+    height: 100%;
+}
+
+.card {
+    position: relative;
+    flex: 1;
+    max-width: 220px;
+    height: 100%;
+    background: var(--i);
+    border: 1px solid var(--g);
+    border-radius: 50% 50% 10px 10px / 34% 34% 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(168,90,103,.18);
+    min-width: 0;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(197,164,109,.55);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.n {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--m);
+    font-size: clamp(24px, min(40vh, 5vw), 38px);
+    line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+    margin-top: 10%;
+    margin-bottom: 5px;
+}
+
+.orn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin: clamp(3px, 1vh, 8px) 0;
+}
+
+.orn i {
+    display: block;
+    width: clamp(14px, 2.6vw, 30px);
+    height: 1px;
+    background: var(--g);
+}
+
+.orn b {
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: var(--g);
+    transform: rotate(45deg);
+}
+
+.l {
+    color: var(--gd);
+    font-size: clamp(9px, min(14vh, 1.3vw), 12px);
+    letter-spacing: .22em;
+    margin-bottom: 6%;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding-left: .26em;
+}
+
+.sep {
+    width: 7px;
+    height: 7px;
+    background: var(--g);
+    transform: rotate(45deg);
+    flex: 0 0 7px;
+}
+
+.done {
+    display: none;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    color: var(--i);
+    font-size: clamp(22px, 3.4vw, 40px);
+    text-align: center;
+    line-height: 1.3;
+}
+
+@media (max-width: 560px) {
+    .row {
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .sep {
+        display: none;
+    }
+
+    .card {
+        flex: 1 1 0;
+        height: 100%;
+        max-width: none;
+        border-radius: 40px 40px 8px 8px / 30% 30% 8px 8px;
+    }
+
+    .n {
+        font-size: clamp(18px, 6.2vw, 26px);
+        margin-top: 6%;
+        margin-bottom: 3px;
+    }
+
+    .l {
+        font-size: clamp(8px, 2.3vw, 10px);
+        letter-spacing: .1em;
+        padding-left: .1em;
+        margin-bottom: 5%;
+    }
+
+    .card::before {
+        inset: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="row" id="countdown">
+
+    <div class="card">
+        <div class="n" id="d">00</div>
+        <div class="orn">
+            <i></i><b></b><i></i>
+        </div>
+        <div class="l">Hari</div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="card">
+        <div class="n" id="h">00</div>
+        <div class="orn">
+            <i></i><b></b><i></i>
+        </div>
+        <div class="l">Jam</div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="card">
+        <div class="n" id="m">00</div>
+        <div class="orn">
+            <i></i><b></b><i></i>
+        </div>
+        <div class="l">Minit</div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="card">
+        <div class="n" id="s">00</div>
+        <div class="orn">
+            <i></i><b></b><i></i>
+        </div>
+        <div class="l">Saat</div>
+    </div>
+
+</div>
+
+<div class="done" id="message">
+    Alhamdulillah, hari bahagia kami telah tiba
+</div>
+
+<script>
+
+// ===================================
+// WEDDING COUNTDOWN SETTINGS
+// ===================================
+
+// Tarikh: 23 Januari 2027
+// Masa: 12:00:00 AM
+// Zon masa: Malaysia (UTC+8)
+
+const weddingDate = "2027-01-23";
+const weddingTime = "00:00:00";
+
+const targetDate = new Date(
+    `${weddingDate}T${weddingTime}+08:00`
+).getTime();
+
+// ===================================
+// COUNTDOWN FUNCTION
+// ===================================
+
+const dayElement = document.getElementById("d");
+const hourElement = document.getElementById("h");
+const minuteElement = document.getElementById("m");
+const secondElement = document.getElementById("s");
+
+const countdownElement = document.getElementById("countdown");
+const messageElement = document.getElementById("message");
+
+const pad = number => String(number).padStart(2, "0");
+
+function updateCountdown() {
+
+    const remaining = targetDate - Date.now();
+
+    if (remaining <= 0) {
+        countdownElement.style.display = "none";
+        messageElement.style.display = "flex";
+        clearInterval(countdownInterval);
+        return;
+    }
+
+    const totalSeconds = Math.floor(remaining / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    dayElement.textContent = pad(days);
+    hourElement.textContent = pad(hours);
+    minuteElement.textContent = pad(minutes);
+    secondElement.textContent = pad(seconds);
+}
+
+// Jalankan countdown
+updateCountdown();
+
+const countdownInterval = setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
